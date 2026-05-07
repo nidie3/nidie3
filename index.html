@@ -3,81 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mech Arena - 像素风机甲对战</title>
+    <title>植物守护者 - 写实画风版</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="game-container">
         <header class="game-header">
-            <h1 class="game-title">MECH ARENA</h1>
-            <p class="game-subtitle">像素风机甲对战</p>
+            <h1 class="game-title">植物守护者</h1>
+            <p class="game-subtitle">写实画风版</p>
         </header>
-        
+
         <div class="canvas-wrapper">
-            <canvas id="gameCanvas" width="960" height="540"></canvas>
-            
+            <canvas id="gameCanvas" width="900" height="650"></canvas>
+
             <div id="startScreen" class="overlay start-screen">
                 <div class="start-content">
                     <div class="logo-container">
-                        <div class="pixel-robot left-robot">◢◣</div>
+                        <div class="plant-logo left-plant"></div>
                         <div class="vs-text">VS</div>
-                        <div class="pixel-robot right-robot">◢◣</div>
+                        <div class="zombie-logo right-zombie"></div>
                     </div>
-                    <h2 class="start-title">准备战斗</h2>
-                    <p class="start-instructions">按任意键开始</p>
-                    <div class="controls-preview">
-                        <div class="player-controls">
-                            <h3>红莲机甲</h3>
-                            <p>W A S D 移动</p>
-                            <p>J 攻击 K 防御</p>
-                        </div>
-                        <div class="player-controls">
-                            <h3>蓝钢机甲</h3>
-                            <p>方向键 移动</p>
-                            <p>N 攻击 M 防御</p>
-                        </div>
+                    <h2 class="start-title">保护你的花园</h2>
+                    <p class="start-instructions">点击任意位置开始游戏</p>
+                    <div class="game-tips">
+                        <h3>游戏提示</h3>
+                        <p>🌻 向日葵产生阳光</p>
+                        <p>🌱 豌豆射手攻击僵尸</p>
+                        <p>🥜 坚果墙阻挡僵尸</p>
+                        <p>❄️ 寒冰射手减速僵尸</p>
+                        <p>🌿 双发射手双倍火力</p>
                     </div>
                 </div>
             </div>
-            
+
             <div id="gameOverScreen" class="overlay game-over-screen hidden">
                 <div class="game-over-content">
-                    <h2 id="winnerText" class="winner-title">胜利者</h2>
-                    <div id="winnerMech" class="winner-mech"></div>
-                    <p class="restart-hint">按空格键重新开始</p>
+                    <h2 id="resultText" class="result-title">游戏结束</h2>
+                    <div id="resultIcon" class="result-icon"></div>
+                    <p id="finalScore" class="final-score">最终得分: 0</p>
+                    <p class="restart-hint">点击任意位置重新开始</p>
                 </div>
             </div>
         </div>
-        
-        <div class="controls-legend">
-            <div class="legend-section">
-                <h3>玩家1 - 红莲机甲</h3>
-                <div class="key-group">
-                    <span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span>
-                    <span class="action">移动/跳跃</span>
-                </div>
-                <div class="key-group">
-                    <span class="key">J</span><span class="action">攻击</span>
-                    <span class="key">K</span><span class="action">防御</span>
-                </div>
-            </div>
-            <div class="legend-section">
-                <h3>玩家2 - 蓝钢机甲</h3>
-                <div class="key-group">
-                    <span class="key">↑</span><span class="key">←</span><span class="key">↓</span><span class="key">→</span>
-                    <span class="action">移动/跳跃</span>
-                </div>
-                <div class="key-group">
-                    <span class="key">N</span><span class="action">攻击</span>
-                    <span class="key">M</span><span class="action">防御</span>
-                </div>
+
+        <div class="game-controls-info">
+            <div class="control-section">
+                <h3>操作指南</h3>
+                <p>点击植物卡片选择 → 点击草坪格子种植</p>
+                <p>按 1-5 快速选择植物 | ESC 取消选择</p>
             </div>
         </div>
     </div>
-    
+
     <script src="game.js"></script>
 </body>
 </html>
