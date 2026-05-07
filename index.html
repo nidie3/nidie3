@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mech Arena - 像素风机甲对战</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1 class="game-title">MECH ARENA</h1>
+            <p class="game-subtitle">像素风机甲对战</p>
+        </header>
+        
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="960" height="540"></canvas>
+            
+            <div id="startScreen" class="overlay start-screen">
+                <div class="start-content">
+                    <div class="logo-container">
+                        <div class="pixel-robot left-robot">◢◣</div>
+                        <div class="vs-text">VS</div>
+                        <div class="pixel-robot right-robot">◢◣</div>
+                    </div>
+                    <h2 class="start-title">准备战斗</h2>
+                    <p class="start-instructions">按任意键开始</p>
+                    <div class="controls-preview">
+                        <div class="player-controls">
+                            <h3>红莲机甲</h3>
+                            <p>W A S D 移动</p>
+                            <p>J 攻击 K 防御</p>
+                        </div>
+                        <div class="player-controls">
+                            <h3>蓝钢机甲</h3>
+                            <p>方向键 移动</p>
+                            <p>N 攻击 M 防御</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="gameOverScreen" class="overlay game-over-screen hidden">
+                <div class="game-over-content">
+                    <h2 id="winnerText" class="winner-title">胜利者</h2>
+                    <div id="winnerMech" class="winner-mech"></div>
+                    <p class="restart-hint">按空格键重新开始</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls-legend">
+            <div class="legend-section">
+                <h3>玩家1 - 红莲机甲</h3>
+                <div class="key-group">
+                    <span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span>
+                    <span class="action">移动/跳跃</span>
+                </div>
+                <div class="key-group">
+                    <span class="key">J</span><span class="action">攻击</span>
+                    <span class="key">K</span><span class="action">防御</span>
+                </div>
+            </div>
+            <div class="legend-section">
+                <h3>玩家2 - 蓝钢机甲</h3>
+                <div class="key-group">
+                    <span class="key">↑</span><span class="key">←</span><span class="key">↓</span><span class="key">→</span>
+                    <span class="action">移动/跳跃</span>
+                </div>
+                <div class="key-group">
+                    <span class="key">N</span><span class="action">攻击</span>
+                    <span class="key">M</span><span class="action">防御</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
